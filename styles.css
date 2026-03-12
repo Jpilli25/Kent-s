@@ -1,14 +1,14 @@
 :root {
-  --bg: #0b1220;
-  --panel: rgba(255, 255, 255, 0.06);
-  --panel-2: rgba(255, 255, 255, 0.08);
-  --text: rgba(255, 255, 255, 0.92);
-  --muted: rgba(255, 255, 255, 0.68);
-  --border: rgba(255, 255, 255, 0.14);
-  --shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
-  --accent: #7c5cff;
-  --danger: #ff4d6d;
-  --ok: #32d583;
+  --bg: #f6f7fb;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-2: rgba(255, 255, 255, 0.98);
+  --text: rgba(17, 24, 39, 0.96);
+  --muted: rgba(17, 24, 39, 0.62);
+  --border: rgba(17, 24, 39, 0.12);
+  --shadow: 0 12px 36px rgba(17, 24, 39, 0.12);
+  --accent: #4f46e5;
+  --danger: #e11d48;
+  --ok: #16a34a;
 
   --radius: 14px;
   --radius-sm: 10px;
@@ -32,8 +32,8 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--text);
-  background: radial-gradient(1100px 700px at 20% 0%, rgba(124, 92, 255, 0.35), transparent 55%),
-    radial-gradient(900px 650px at 90% 20%, rgba(50, 213, 131, 0.18), transparent 55%),
+  background: radial-gradient(900px 600px at 15% 0%, rgba(79, 70, 229, 0.16), transparent 55%),
+    radial-gradient(850px 550px at 95% 10%, rgba(14, 165, 233, 0.14), transparent 55%),
     var(--bg);
 }
 
@@ -54,7 +54,7 @@ body {
 .header__title h1 {
   margin: 0;
   font-size: 24px;
-  letter-spacing: 0.2px;
+  letter-spacing: -0.2px;
 }
 
 .header__title p {
@@ -77,7 +77,7 @@ body {
 }
 
 .card {
-  background: linear-gradient(180deg, var(--panel), rgba(255, 255, 255, 0.03));
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -87,7 +87,7 @@ body {
 .card__header {
   padding: 14px 16px;
   border-bottom: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(17, 24, 39, 0.03);
 }
 
 .card__header h2 {
@@ -137,20 +137,20 @@ input[type="text"] {
   width: 100%;
   padding: 10px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--text);
   outline: none;
 }
 
 input[type="text"]:focus {
-  border-color: rgba(124, 92, 255, 0.6);
-  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.12);
+  border-color: rgba(79, 70, 229, 0.6);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
 }
 
 .btn {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(124, 92, 255, 0.92);
+  border: 1px solid rgba(79, 70, 229, 0.28);
+  background: rgba(79, 70, 229, 0.96);
   color: white;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
@@ -161,7 +161,7 @@ input[type="text"]:focus {
 }
 
 .btn:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.03);
 }
 
 .btn:disabled {
@@ -170,7 +170,9 @@ input[type="text"]:focus {
 }
 
 .btn--ghost {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(17, 24, 39, 0.03);
+  border-color: rgba(17, 24, 39, 0.14);
+  color: rgba(17, 24, 39, 0.9);
 }
 
 .list {
@@ -189,17 +191,17 @@ input[type="text"]:focus {
   gap: 10px;
   padding: 10px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .pill {
   font-size: 12px;
   padding: 4px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(17, 24, 39, 0.14);
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(17, 24, 39, 0.03);
 }
 
 .pill--danger {
@@ -225,8 +227,8 @@ input[type="text"]:focus {
   gap: 8px;
   padding: 8px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  background: rgba(17, 24, 39, 0.02);
 }
 
 .share {
@@ -235,10 +237,15 @@ input[type="text"]:focus {
   gap: 6px;
   padding: 7px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  background: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   user-select: none;
+}
+
+.share:hover {
+  border-color: rgba(79, 70, 229, 0.24);
+  background: rgba(79, 70, 229, 0.06);
 }
 
 .share input {
@@ -256,7 +263,7 @@ input[type="text"]:focus {
 .table th,
 .table td {
   padding: 10px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.10);
   font-size: 13px;
 }
 
@@ -264,10 +271,11 @@ input[type="text"]:focus {
   color: var(--muted);
   font-weight: 600;
   text-align: left;
+  background: rgba(17, 24, 39, 0.02);
 }
 
 .table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(79, 70, 229, 0.04);
 }
 
 .right {
