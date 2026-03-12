@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kent's Bill Splitter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__title">
+          <h1>Kent's Bill Splitter</h1>
+          <p>Enter friends and items, assign who shared what, then split tax & tip.</p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card" aria-labelledby="friends-title">
+          <div class="card__header">
+            <h2 id="friends-title">Friends</h2>
+          </div>
+          <div class="card__body">
+            <form id="add-friend-form" class="row" autocomplete="off">
+              <label class="field">
+                <span class="field__label">Name</span>
+                <input id="friend-name" type="text" placeholder="e.g. Joe" required />
+              </label>
+              <button class="btn" type="submit">Add</button>
+            </form>
+
+            <div id="friends-empty" class="hint">Add at least 1 friend to start.</div>
+            <ul id="friends-list" class="list" aria-label="Friends list"></ul>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="items-title">
+          <div class="card__header">
+            <h2 id="items-title">Items</h2>
+          </div>
+          <div class="card__body">
+            <form id="add-item-form" class="stack" autocomplete="off">
+              <div class="row row--wrap">
+                <label class="field">
+                  <span class="field__label">Item</span>
+                  <input id="item-name" type="text" placeholder="e.g. Burger" required />
+                </label>
+
+                <label class="field field--money">
+                  <span class="field__label">Price</span>
+                  <input id="item-price" inputmode="decimal" type="text" placeholder="12.99" required />
+                </label>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Shared by</span>
+                <div id="item-shares" class="shares"></div>
+                <div id="shares-hint" class="hint">Add friends to choose who shared an item.</div>
+              </div>
+
+              <div class="row">
+                <button class="btn" type="submit" id="add-item-btn" disabled>Add item</button>
+                <button class="btn btn--ghost" type="button" id="reset-items-btn">Clear all items</button>
+              </div>
+            </form>
+
+            <div id="items-empty" class="hint">No items yet.</div>
+            <ul id="items-list" class="list" aria-label="Items list"></ul>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="totals-title">
+          <div class="card__header">
+            <h2 id="totals-title">Tax & Tip</h2>
+          </div>
+          <div class="card__body">
+            <div class="row row--wrap">
+              <label class="field field--money">
+                <span class="field__label">Tax ($)</span>
+                <input id="tax-amount" inputmode="decimal" type="text" placeholder="0.00" />
+              </label>
+
+              <label class="field field--money">
+                <span class="field__label">Tip ($)</span>
+                <input id="tip-amount" inputmode="decimal" type="text" placeholder="0.00" />
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="summary">
+              <div class="summary__row">
+                <span>Items subtotal</span>
+                <span id="subtotal" class="mono">$0.00</span>
+              </div>
+              <div class="summary__row">
+                <span>Tax</span>
+                <span id="tax" class="mono">$0.00</span>
+              </div>
+              <div class="summary__row">
+                <span>Tip</span>
+                <span id="tip" class="mono">$0.00</span>
+              </div>
+              <div class="summary__row summary__row--total">
+                <span>Total</span>
+                <span id="total" class="mono">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="split-title">
+          <div class="card__header">
+            <h2 id="split-title">Split</h2>
+          </div>
+          <div class="card__body">
+            <div id="split-empty" class="hint">Add friends and items to see the split.</div>
+            <table class="table" aria-label="Split results">
+              <thead>
+                <tr>
+                  <th>Person</th>
+                  <th class="right">Items</th>
+                  <th class="right">Tax</th>
+                  <th class="right">Tip</th>
+                  <th class="right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="split-body"></tbody>
+            </table>
+
+            <div class="divider"></div>
+            <div class="row row--wrap">
+              <button class="btn btn--ghost" id="copy-summary-btn" type="button" disabled>Copy summary</button>
+              <span id="copy-status" class="hint" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="hint">All calculations are rounded to cents. Tax & tip are split proportional to each person's item total.</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
