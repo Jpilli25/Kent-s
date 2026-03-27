@@ -164,12 +164,6 @@ body {
   }
 }
 
-@media (min-width: 1200px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .card {
   background: linear-gradient(180deg, var(--panel), rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border);
