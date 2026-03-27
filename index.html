@@ -13,59 +13,82 @@
           <h1>Bill Splitter</h1>
           <p>Enter friends and items, assign who shared what, then split tax & tip.</p>
         </div>
+        <div class="header__controls" aria-label="Theme controls">
+          <button class="theme-swatch" id="theme-toggle" type="button" aria-label="Toggle theme"></button>
+        </div>
       </header>
 
       <main class="grid">
-        <section class="card" aria-labelledby="friends-title">
+        <section class="card" aria-labelledby="receipt-title">
           <div class="card__header">
-            <h2 id="friends-title">Friends</h2>
+            <h2 id="receipt-title">Receipt (optional)</h2>
           </div>
           <div class="card__body">
-            <form id="add-friend-form" class="row" autocomplete="off">
+            <div id="receipt-dropzone" class="stack dropzone" aria-label="Receipt upload">
               <label class="field">
-                <span class="field__label">Name</span>
-                <input id="friend-name" type="text" placeholder="e.g. Joe" required />
+                <span class="field__label">Upload a receipt photo</span>
+                <div class="row row--center">
+                  <input id="receipt-file" class="file-input" type="file" accept="image/*" />
+                  <label for="receipt-file" class="btn btn--ghost">Choose file</label>
+                  <span class="hint hint--inline">or Drag and drop it</span>
+                </div>
               </label>
-              <button class="btn" type="submit">Add</button>
-            </form>
 
-            <div id="friends-empty" class="hint">Add at least 1 friend to start.</div>
-            <ul id="friends-list" class="list" aria-label="Friends list"></ul>
+              <div id="receipt-preview-wrap" class="receipt" style="display: none;">
+                <img id="receipt-preview" class="receipt__img" alt="Receipt preview" />
+              </div>
+
+              <div class="row row--wrap">
+                <button class="btn" id="receipt-extract" type="button" disabled>Extract items</button>
+                <button class="btn btn--ghost" id="receipt-clear" type="button" disabled>Clear</button>
+                <span id="receipt-status" class="hint" aria-live="polite"></span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="card" aria-labelledby="items-title">
+        <section class="card" aria-labelledby="orders-title">
           <div class="card__header">
-            <h2 id="items-title">Items</h2>
+            <h2 id="orders-title">Orders</h2>
           </div>
           <div class="card__body">
-            <form id="add-item-form" class="stack" autocomplete="off">
+            <form id="add-order-form" class="stack" autocomplete="off">
               <div class="row row--wrap">
                 <label class="field">
                   <span class="field__label">Item</span>
-                  <input id="item-name" type="text" placeholder="e.g. Burger" required />
+                  <input id="order-item" type="text" placeholder="" list="order-item-datalist" required />
                 </label>
 
                 <label class="field field--money">
                   <span class="field__label">Price</span>
-                  <input id="item-price" inputmode="decimal" type="text" placeholder="12.99" required />
+                  <input id="order-price" inputmode="decimal" type="text" placeholder="$" required />
                 </label>
               </div>
 
-              <div class="field">
-                <span class="field__label">Shared by</span>
-                <div id="item-shares" class="shares"></div>
-                <div id="shares-hint" class="hint">Add friends to choose who shared an item.</div>
+              <datalist id="order-item-datalist"></datalist>
+
+              <div class="row row--wrap">
+                <label class="field">
+                  <span class="field__label">Friend</span>
+                  <input id="new-friend-name" type="text" placeholder="" />
+                </label>
+
+                <button class="btn btn--ghost" id="add-friend-btn" type="button">Add friend</button>
+              </div>
+
+              <div class="stack" aria-label="Select who shares this item">
+                <div class="field__label">Split between</div>
+                <div id="order-friends" class="shares"></div>
               </div>
 
               <div class="row">
-                <button class="btn" type="submit" id="add-item-btn" disabled>Add item</button>
-                <button class="btn btn--ghost" type="button" id="reset-items-btn">Clear all items</button>
+                <button class="btn" type="submit">Add order</button>
+                <button class="btn btn--ghost" type="button" id="reset-orders-btn">Clear all orders</button>
               </div>
             </form>
 
-            <div id="items-empty" class="hint">No items yet.</div>
-            <ul id="items-list" class="list" aria-label="Items list"></ul>
+            <div id="orders-empty" class="hint">No orders yet.</div>
+            <ul id="orders-list" class="list" aria-label="Orders list"></ul>
           </div>
         </section>
 
@@ -132,6 +155,7 @@
             <div class="row row--wrap">
               <button class="btn btn--ghost" id="copy-summary-btn" type="button" disabled>Copy summary</button>
               <span id="copy-status" class="hint" aria-live="polite"></span>
+              <span id="friends-total" aria-label="Bill total">Bill total: $0.00</span>
             </div>
           </div>
         </section>
@@ -139,9 +163,11 @@
 
       <footer class="footer">
         <span class="hint">All calculations are rounded to cents. Tax & tip are split proportional to each person's item total.</span>
+        <span class="hint">Tip: type <span class="mono">All</span> in Name to split an item across everyone.</span>
       </footer>
     </div>
 
+    <script src="https://unpkg.com/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
